@@ -1,0 +1,1 @@
+# modmind-pattern-detector
