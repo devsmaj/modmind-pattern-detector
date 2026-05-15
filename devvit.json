@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "modmind-detector",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "moderator",
+      "asUser": ["SUBMIT_POST"]
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/app-install",
+    "onPostSubmit": "/internal/triggers/post-submit",
+    "onPostUpdate": "/internal/triggers/post-submit",
+    "onCommentSubmit": "/internal/triggers/comment-submit",
+    "onCommentUpdate": "/internal/triggers/comment-submit",
+    "onAutomoderatorFilterPost": "/internal/triggers/automod-filter-post",
+    "onAutomoderatorFilterComment": "/internal/triggers/automod-filter-comment"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Open ModMind dashboard",
+        "description": "Create or open the pattern detector dashboard",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/open-dashboard"
+      },
+      {
+        "label": "ModMind: rescan item",
+        "description": "Run the current post or comment through ModMind",
+        "location": ["post", "comment"],
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/rescan-item"
+      },
+      {
+        "label": "ModMind: false positive",
+        "description": "Teach ModMind that this item should not be treated as risky",
+        "location": ["post", "comment"],
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/mark-false-positive"
+      },
+      {
+        "label": "ModMind: confirmed pattern",
+        "description": "Record this item as part of a confirmed repeated pattern",
+        "location": ["post", "comment"],
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/mark-confirmed-pattern"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-rollup": {
+        "endpoint": "/internal/cron/daily-rollup",
+        "cron": "0 4 * * *"
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "devsmajtest"
+  }
+}

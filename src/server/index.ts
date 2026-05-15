@@ -1,0 +1,23 @@
+import { createServer, getServerPort } from '@devvit/web/server';
+import { serve } from '@hono/node-server';
+import { Hono } from 'hono';
+import { api } from './routes/api';
+import { cron } from './routes/cron';
+import { menu } from './routes/menu';
+import { triggers } from './routes/triggers';
+
+const app = new Hono();
+const internal = new Hono();
+
+internal.route('/menu', menu);
+internal.route('/triggers', triggers);
+internal.route('/cron', cron);
+
+app.route('/api', api);
+app.route('/internal', internal);
+
+serve({
+  fetch: app.fetch,
+  createServer,
+  port: getServerPort(),
+});
